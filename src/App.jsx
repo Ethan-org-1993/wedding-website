@@ -5,63 +5,33 @@ import Travel from './components/Travel.jsx'
 import Gifts from './components/Gifts.jsx'
 import RSVP from './components/RSVP.jsx'
 import FAQ from './components/FAQ.jsx'
-import PasswordGate, { isUnlocked } from './components/PasswordGate.jsx'
+import Footer from './components/Footer.jsx'
+import Invitation, { isOpened } from './components/Invitation.jsx'
+import useRoute from './useRoute.js'
+
+const pages = { home: HomePage, travel: Travel, gifts: Gifts, rsvp: RSVP, faq: FAQ }
 
 export default function App() {
-  const [unlocked, setUnlocked] = useState(isUnlocked)
-  const [currentPage, setCurrentPage] = useState('home')
-
-  if (!unlocked) {
-    return <PasswordGate onUnlock={() => setUnlocked(true)} />
-  }
-
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <HomePage setCurrentPage={setCurrentPage} />
-      case 'travel':
-        return (
-          <main className="pt-24">
-            <Section><Travel /></Section>
-          </main>
-        )
-      case 'gifts':
-        return (
-          <main className="pt-24">
-            <Section><Gifts /></Section>
-          </main>
-        )
-      case 'rsvp':
-        return (
-          <main className="pt-24">
-            <Section><RSVP /></Section>
-          </main>
-        )
-      case 'faq':
-        return (
-          <main className="pt-24">
-            <Section><FAQ /></Section>
-          </main>
-        )
-      default:
-        return <HomePage />
-    }
-  }
+  const [opened, setOpened] = useState(isOpened)
+  const [coverGone, setCoverGone] = useState(opened)
 
   return (
-    <div className="text-ink">
-      <Navigation currentPage={currentPage} setCurrentPage={setCurrentPage} />
-      {renderPage()}
-    </div>
+    <>
+      {opened && <Site />}
+      {!coverGone && <Invitation onOpen={() => setOpened(true)} onOpened={() => setCoverGone(true)} />}
+    </>
   )
 }
 
-function Section({ children }) {
+function Site() {
+  const page = useRoute()
+  const Page = pages[page]
+
   return (
-    <section className="max-w-3xl mx-auto px-6 py-16">
-      <div className="bg-linen rounded-2xl shadow-soft p-8">
-        {children}
-      </div>
-    </section>
+    <div className="site font-display">
+      <Navigation page={page} />
+      <Page key={page} />
+      <Footer />
+    </div>
   )
 }

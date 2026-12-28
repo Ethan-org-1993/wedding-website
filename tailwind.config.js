@@ -8,7 +8,10 @@ export default {
         ink: "#1f2937",
         blush: "#E9D8D2",
         sage: "#DCE5E1",
-        gold: "#BA9B6C"
+        gold: "#BA9B6C",
+        // sampled from the P&E wordmark
+        fern: "#3F6238",
+        rose: "#B4566F"
       },
       fontFamily: {
         display: ["Alchemist Serif", "Georgia", "Times New Roman", "serif"],

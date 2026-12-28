@@ -1,19 +1,22 @@
 import React from 'react'
+import Painting, { Wash } from './Painting.jsx'
 
 export default function Gifts() {
   return (
-    <div id="gifts" className="fade-in">
-      <h2 className="font-subtitle text-3xl font-semibold mb-8">Gifts</h2>
-      <div className="space-y-4">
-        <p className="text-xl text-ink/80">
+    <main className="page">
+      <Wash n={3} style={{ width: 'max(760px, 66vw)', right: '-16%', top: '2%' }} />
+      <div>
+        <h1 className="script mb-8">Gifts</h1>
+        <p>
           Your presence is the only gift we need. If you would still like to
           give something, we will share a couple of ideas closer to the day.
         </p>
-        <p className="text-xl text-ink/80">
+        <p className="mt-4">
           We are grateful for your love and support and can’t wait to celebrate
           together.
         </p>
       </div>
-    </div>
+      <div className="page__art"><Painting name="parasol" /></div>
+    </main>
   )
 }

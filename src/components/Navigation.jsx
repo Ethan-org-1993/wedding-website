@@ -1,79 +1,67 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
-export default function Navigation({ currentPage, setCurrentPage }) {
-  const menuItems = [
-    { id: 'details', label: 'The Details', scroll: true },
-    { id: 'travel', label: 'Travel & Stay', scroll: false },
-    { id: 'gifts', label: 'Gifts', scroll: false },
-    { id: 'faq', label: 'FAQ', scroll: false },
-  ]
+const items = [
+  { id: 'details', label: 'The Details' },
+  { id: 'travel', label: 'Travel & Stay' },
+  { id: 'gifts', label: 'Gifts' },
+  { id: 'faq', label: 'FAQ' },
+]
 
-  const handleMenuClick = (item) => {
-    if (item.scroll) {
-      // Scroll to details section on home page
-      setCurrentPage('home')
-      setTimeout(() => {
-        const detailsSection = document.getElementById('details-section')
-        if (detailsSection) {
-          detailsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        }
-      }, 100)
-    } else {
-      setCurrentPage(item.id)
-    }
+export function RSVPLink() {
+  return (
+    <a href="#/rsvp" className="button">
+      <img src="/images/love-letter.png" alt="" width="22" height="22" />
+      RSVP
+    </a>
+  )
+}
+
+export default function Navigation({ page }) {
+  const [raised, setRaised] = useState(false)
+  const [menu, setMenu] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setRaised(window.scrollY > 30)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Choosing the link you are already on doesn't change the address, so scroll by hand
+  const revisit = (id) => {
+    setMenu(false)
+    if (window.location.hash !== `#/${id}`) return
+    if (id === 'details') document.getElementById('details')?.scrollIntoView({ behavior: 'smooth' })
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const handleRSVPClick = () => {
-    setCurrentPage('rsvp')
-  }
+  const links = items.map((item) => (
+    <a
+      key={item.id}
+      href={`#/${item.id}`}
+      onClick={() => revisit(item.id)}
+      aria-current={page === item.id ? 'page' : undefined}
+      className="nav__item"
+    >
+      {item.label}
+    </a>
+  ))
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-blush/20">
-      <div className="relative max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
-        {/* Left: menu items */}
-        <div className="flex items-center gap-6">
-          {menuItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => handleMenuClick(item)}
-              className={`text-base font-medium transition-colors ${
-                currentPage === item.id || (item.scroll && currentPage === 'home')
-                  ? 'text-ink underline underline-offset-4'
-                  : 'text-ink/70 hover:text-ink'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Centre: monogram — absolutely centred so it doesn't affect flex spacing */}
-        <div className="absolute left-1/2 -translate-x-1/2">
-          <button onClick={() => setCurrentPage('home')} aria-label="Home">
-            <img
-              src="/images/pe-monogram.png"
-              alt="P & E"
-              className="h-12 w-auto object-contain"
-            />
-          </button>
-        </div>
-
-        {/* Right: RSVP */}
+    <nav className={`nav ${raised ? 'is-raised' : ''} ${menu ? 'is-menu' : ''}`} aria-label="Main">
+      <div className="nav__row">
         <div>
-          <button
-            onClick={handleRSVPClick}
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white hover:bg-ink/90 transition-colors"
-            aria-label="RSVP"
-          >
-            <img
-              src="/images/love-letter.png"
-              alt=""
-              className="h-5 w-5 object-contain brightness-0 invert"
-            />
-            <span className="text-sm font-medium">RSVP</span>
+          <button type="button" className="nav__toggle" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            {menu ? 'Close' : 'Menu'}
           </button>
+          {!menu && <div className="nav__items">{links}</div>}
         </div>
+        <a href="#/" onClick={() => revisit('')} aria-label="Phoebe and Ethan, home">
+          <img src="/images/watercolour/monogram.webp" alt="" className="nav__mark" width="900" height="882" />
+        </a>
+        <RSVPLink />
       </div>
+      {menu && <div className="nav__items">{links}</div>}
     </nav>
   )
 }

@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React from 'react'
+import Painting, { Wash } from './Painting.jsx'
 
 const faqs = [
   {
@@ -24,27 +25,19 @@ const faqs = [
 ]
 
 export default function FAQ() {
-  const [open, setOpen] = useState(null)
-
   return (
-    <div id="faq" className="fade-in space-y-6">
-      <h2 className="font-subtitle text-3xl font-semibold mb-4">FAQ</h2>
-      <div className="space-y-3">
-        {faqs.map((faq, i) => (
-          <div key={i} className="border-b border-ink/10 pb-3">
-            <button
-              onClick={() => setOpen(open === i ? null : i)}
-              className="w-full flex items-center justify-between text-left gap-4"
-            >
-              <span className="text-xl font-medium text-ink">{faq.question}</span>
-              <span className="text-ink/40 text-xl flex-shrink-0">{open === i ? '−' : '+'}</span>
-            </button>
-            {open === i && (
-              <p className="mt-3 text-xl text-ink/80">{faq.answer}</p>
-            )}
-          </div>
+    <main className="page">
+      <Wash n={2} style={{ width: 'max(760px, 70vw)', right: '-20%', top: '4%' }} />
+      <div className="faq">
+        <h1 className="initials mb-6">FAQ</h1>
+        {faqs.map((faq) => (
+          <details key={faq.question}>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
         ))}
       </div>
-    </div>
+      <div className="page__art page__art--small"><Painting name="cat" style={{ width: 'min(100%, 300px)', margin: '0 auto' }} /></div>
+    </main>
   )
 }
