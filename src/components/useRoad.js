@@ -25,7 +25,7 @@ export default function useRoad(journeyRef, canvasRef, carRef) {
       size = next
       const W = box.width
       const H = box.height
-      const wide = W > 860
+      const wide = window.matchMedia('(min-width: 861px)').matches
 
       const points = []
       const gaps = [...journey.querySelectorAll('.stop__road')]

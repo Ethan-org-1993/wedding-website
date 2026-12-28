@@ -180,12 +180,6 @@ def bloom(name, n=700):
     save(name, np.zeros((n, n, 3)), np.clip((.72 - r) / .13, 0, 1), 70)
 
 
-def torn(name, w=900, h=1200):
-    yy, xx = np.mgrid[0:h, 0:w]
-    d = np.minimum.reduce([xx, w - xx, yy, h - yy]) + (noise(h, w, 120, 6) - .5) * 46 + (noise(h, w, 9, 2) - .5) * 14
-    save(name, np.zeros((h, w, 3)), np.clip((d - 20) / 12, 0, 1), 80)
-
-
 JOBS = {
     'church': (scene, (70, 70, 532, 384), dict(power=4)),
     'garden': (scene, (785, 245, 1345, 578), dict(power=4)),
@@ -201,13 +195,12 @@ JOBS = {
     'mirror-ball': (existing, (225, 130, 1370, 1270), {}),
     'rings': (existing, (290, 250, 1270, 1290), {}),
     'monogram': (shrink, 'pe-monogram.png', dict(size=(900, 900), q=90, trim=True)),
-    'stripes': (shrink, 'stripe-background.png', dict(size=(1200, 1300), q=70)),
+    'stripes': (shrink, 'stripe-background.png', dict(size=(1700, 1800), q=62)),
     'trees': (shrink, 'trees.png', dict(size=(700, 1200), q=86)),
     'wash-1': (wash, 1500, dict(h=1000, col=(197, 214, 160))),
     'wash-2': (wash, 1500, dict(h=1100, col=(186, 208, 176))),
     'wash-3': (wash, 1400, dict(h=900, col=(240, 205, 198))),
     'mask-bloom': (bloom, 700, {}),
-    'mask-photo': (torn, 900, {}),
 }
 
 

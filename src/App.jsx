@@ -5,7 +5,7 @@ import Travel from './components/Travel.jsx'
 import Gifts from './components/Gifts.jsx'
 import RSVP from './components/RSVP.jsx'
 import FAQ from './components/FAQ.jsx'
-import Footer from './components/Footer.jsx'
+import Sheet from './components/Sheet.jsx'
 import Invitation, { isOpened } from './components/Invitation.jsx'
 import useRoute from './useRoute.js'
 
@@ -30,8 +30,7 @@ function Site() {
   return (
     <div className="site font-display">
       <Navigation page={page} />
-      <Page key={page} />
-      <Footer />
+      {page === 'home' ? <Page /> : <Sheet key={page} inner><Page /></Sheet>}
     </div>
   )
 }

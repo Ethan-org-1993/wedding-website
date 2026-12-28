@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     question: 'Are children welcome?',
-    answer: 'Placeholder — children policy to follow.',
+    answer: "With the exception of babes in arms, we've chosen to make our wedding an adults-only celebration. We hope you understand and can enjoy the day off with us.",
   },
   {
     question: 'Will there be transport between the church and reception?',

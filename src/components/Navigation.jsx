@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 
 const items = [
   { id: 'details', label: 'The Details' },
@@ -17,15 +17,7 @@ export function RSVPLink() {
 }
 
 export default function Navigation({ page }) {
-  const [raised, setRaised] = useState(false)
   const [menu, setMenu] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setRaised(window.scrollY > 30)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   // Choosing the link you are already on doesn't change the address, so scroll by hand
   const revisit = (id) => {
@@ -48,7 +40,7 @@ export default function Navigation({ page }) {
   ))
 
   return (
-    <nav className={`nav ${raised ? 'is-raised' : ''} ${menu ? 'is-menu' : ''}`} aria-label="Main">
+    <nav className={`nav ${menu ? 'is-menu' : ''}`} aria-label="Main">
       <div className="nav__row">
         <div>
           <button type="button" className="nav__toggle" aria-expanded={menu} onClick={() => setMenu(!menu)}>

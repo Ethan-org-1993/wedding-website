@@ -22,13 +22,13 @@ export default function Journey() {
         <img src="/images/watercolour/rings.webp" alt="" width="70" height="74" className="mb-4" />
         <h2 className="script">Ceremony</h2>
         <p className="caps">Saint Anthony &amp; Saint George, Duncton</p>
-        <p className="caps stop__time">2pm</p>
+        <p className="caps stop__time">1pm</p>
+        <p className="italic">Please arrive at 12:30pm for a 1pm Ceremony</p>
         <MapLink q="Saint+Anthony+%26+Saint+George,+Duncton" place="the church" />
       </Stop>
 
       <Stop open wash={<Wash n={1} style={{ width: 'max(900px, 78vw)', left: '-14%', top: '-70%' }} />} art={<Trees />}>
         <h2 className="script">Travel to the Reception</h2>
-        <p className="caps stop__time">3pm</p>
         <p>
           Plenty of parking is available at the Church and Architectural Plants.{' '}
           <a className="link" href="#/travel">Travel &amp; Stay</a>
@@ -52,7 +52,6 @@ export default function Journey() {
         <p className="caps">
           Cocktails &amp; canap<span className="e-acute">e</span>s by the lake
         </p>
-        <p className="caps stop__time">4pm</p>
       </Stop>
 
       <Stop
@@ -62,7 +61,6 @@ export default function Journey() {
       >
         <h2 className="script">Wedding Breakfast</h2>
         <p className="caps">A feast under the trees!</p>
-        <p className="caps stop__time">6pm</p>
       </Stop>
 
       <Stop
@@ -77,7 +75,6 @@ export default function Journey() {
       >
         <h2 className="script">Party Time!</h2>
         <p className="caps">Dance the night away</p>
-        <p className="caps stop__time">8pm</p>
       </Stop>
     </section>
   )

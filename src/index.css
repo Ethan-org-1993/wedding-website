@@ -5,6 +5,8 @@
 @font-face {
   font-family: 'Alchemist Serif';
   src: url('/fonts/Alchemist-Serif.woff2') format('woff2');
+  /* its colon and © are blank, so let those fall back to Georgia */
+  unicode-range: U+0000-0039, U+003B-00A8, U+00AA-FFFF;
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -41,7 +43,20 @@
 html { scroll-padding-top: 90px; }
 body { background: var(--linen); color: var(--ink); }
 
-.site { position: relative; overflow-x: clip; min-height: 100svh; }
+.site { position: relative; isolation: isolate; overflow-x: clip; min-height: 100svh; }
+
+/* The stripes stay put while the painted sheet slides over them */
+.site::before {
+  content: ''; position: fixed; inset: -2% -1%; z-index: -1;
+  background: var(--linen) url('/images/watercolour/stripes.webp') center / cover;
+}
+
+.sheet {
+  position: relative; overflow: clip; background: var(--linen);
+  width: min(1320px, 100% - 2 * clamp(12px, 7vw, 130px)); margin: 0 auto clamp(20px, 5vw, 70px);
+  border-radius: 16px; box-shadow: 0 10px 34px rgb(31 41 55 / .13);
+}
+.sheet--inner { margin-top: 120px; }
 
 :focus-visible { outline: 2px solid var(--fern); outline-offset: 4px; border-radius: 4px; }
 
@@ -113,8 +128,7 @@ body { background: var(--linen); color: var(--ink); }
 
 /* ---------- Navigation ---------- */
 
-.nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, box-shadow .3s; }
-.nav.is-raised { background: rgb(250 243 238 / .94); box-shadow: 0 1px 0 rgb(63 98 56 / .16); }
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; background: rgb(250 243 238 / .96); box-shadow: 0 1px 0 rgb(63 98 56 / .16); }
 .nav__row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px var(--edge); }
 .nav__items { display: flex; gap: 28px; }
 .nav__item { min-height: 44px; display: inline-flex; align-items: center; }
@@ -127,24 +141,38 @@ body { background: var(--linen); color: var(--ink); }
 /* ---------- Opening ---------- */
 
 .hero {
-  position: relative; isolation: isolate; min-height: 100svh; padding: 110px var(--edge) 60px;
-  display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 3vw;
-  max-width: 1480px; margin-inline: auto;
+  min-height: 100svh; padding: 100px 20px 48px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
-.hero__names { width: 100%; height: auto; overflow: visible; }
-.hero__names text { font-family: 'Bois de Jasmin', Georgia, cursive; fill: var(--fern); stroke: var(--fern); stroke-width: .6; }
-.hero__copy { padding-left: 8%; }
-.hero__photo {
-  width: min(100%, 440px, 54svh); aspect-ratio: 3 / 4; justify-self: center; transform: rotate(2.2deg);
-  -webkit-mask: url('/images/watercolour/mask-photo.webp') center / 100% 100% no-repeat;
-  mask: url('/images/watercolour/mask-photo.webp') center / 100% 100% no-repeat;
+.hero__photo { width: min(390px, 38svh, 74vw); height: auto; border: 10px solid var(--linen); border-radius: 14px; box-shadow: 0 10px 34px rgb(31 41 55 / .16); }
+.hero__names { width: min(860px, 100%); margin-top: 4px; }
+.hero__names svg { width: 100%; height: auto; overflow: visible; }
+.hero__names text { font-family: 'Bois de Jasmin', Georgia, cursive; fill: var(--fern); }
+.hero__stack { display: none; }
+.hero__card { background: var(--linen); border-radius: 16px; box-shadow: 0 10px 34px rgb(31 41 55 / .1); padding: 16px 32px 18px; margin-top: 6px; }
+
+/* The car pulls up beside the date to point the way down */
+.cue {
+  position: fixed; z-index: 40; bottom: 40px; left: calc(50% + 290px);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  transition: transform 2.2s cubic-bezier(.16, .8, .3, 1), opacity .5s, visibility 0s;
 }
-.hero__photo img { width: 100%; height: 100%; object-fit: cover; }
-.hero__tree { position: absolute; bottom: -40px; pointer-events: none; }
+.cue img { width: 136px; height: auto; scale: -1 1; filter: drop-shadow(0 7px 5px rgb(87 66 40 / .28)); }
+.cue__sign {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 1.125rem;
+  background: var(--linen); padding: 8px 16px; border-radius: 999px; box-shadow: 0 6px 20px rgb(31 41 55 / .12);
+  transition: opacity .5s 1.7s;
+}
+.cue:hover .cue__sign { color: var(--fern); }
+.cue__sign svg { animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(4px); } }
+.cue.is-waiting { transform: translateX(60vw); visibility: hidden; }
+.cue.is-waiting .cue__sign { opacity: 0; }
+.cue.is-gone { transform: translateY(170px); opacity: 0; visibility: hidden; transition: transform .7s ease-in, opacity .5s .15s, visibility 0s .7s; }
 
 /* ---------- The road ---------- */
 
-.journey { position: relative; isolation: isolate; padding-bottom: 60px; }
+.journey { position: relative; isolation: isolate; padding: 70px 0 60px; }
 .journey__road { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .journey__car { position: absolute; left: 0; top: 0; z-index: 2; width: 150px; pointer-events: none; will-change: transform; }
 .journey__car img { display: block; width: 100%; transition: scale .55s var(--settle); filter: drop-shadow(0 7px 5px rgb(87 66 40 / .28)); }
@@ -182,7 +210,7 @@ body { background: var(--linen); color: var(--ink); }
 
 /* ---------- Inner pages ---------- */
 
-.page { position: relative; isolation: isolate; max-width: 1240px; margin-inline: auto; padding: 150px var(--edge) 80px;
+.page { position: relative; isolation: isolate; max-width: 1240px; margin-inline: auto; padding: 70px var(--edge) 80px;
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 110px); align-items: start; }
 .page h1 { font-size: clamp(3.2rem, 6.5vw, 5.6rem); -webkit-text-stroke-width: .01em; }
 /* the script's capitals are hard to read on their own, so initials use the serif */
@@ -201,6 +229,35 @@ body { background: var(--linen); color: var(--ink); }
 .faq details[open] summary::after { content: '\2212'; }
 .faq details p { padding-bottom: 1.2rem; }
 
+/* ---------- ouRSVP form ---------- */
+
+#rsvp-widget { --text-align: center; }
+
+#widget-oursvp #my-rsvp {
+  --bg-color: #FAF3EE;
+  --text-color: #1F2937;
+  --heading-color: #3F6238;
+  --date-color: #4B5563;
+  --accent-color: #3F6238;
+  --button-bg-color: #1F2937;
+  --button-text-color: #FFFFFF;
+  --border-color: #1F2937;
+  --button-shape: 999px;
+  --button-border-width: 1px;
+}
+
+#widget-oursvp #my-rsvp .rsvp-title { text-transform: none; letter-spacing: .02em; font-size: 1.625rem; font-weight: 400; line-height: 1.3; }
+#widget-oursvp #my-rsvp .rsvp-date { font-style: normal; text-transform: uppercase; letter-spacing: .08em; font-size: 1rem; line-height: 1.55; }
+#widget-oursvp #my-rsvp .rsvp-font, #widget-oursvp #my-rsvp .rsvp-font label { font-size: 1.125rem; line-height: 1.6; letter-spacing: normal; text-transform: none; }
+#widget-oursvp #my-rsvp .rsvp-btn { min-height: 48px; padding: .6rem 1.6rem; font-size: 1.125rem; letter-spacing: normal; text-transform: none; cursor: pointer; transition: background-color .25s, border-color .25s; }
+#widget-oursvp #my-rsvp .rsvp-btn:hover { background-color: #3F6238; border-color: #3F6238; color: #FFFFFF; }
+#widget-oursvp #my-rsvp .rsvp-form :is(input[type=text], input[type=email], textarea) { min-height: 48px; padding: .6rem .9rem; font-size: 1.125rem; color: #1F2937; background-color: #FFFFFF; border: 1px solid #7F917A; border-radius: 12px; }
+#widget-oursvp #my-rsvp { font-size: 1.125rem; border-color: rgb(63 98 56 / .25); border-radius: 12px; box-shadow: none; margin-left: 0; }
+#widget-oursvp .rsvp-survey { padding-left: 0; padding-right: 0; }
+#widget-oursvp #my-rsvp :is(p, label) { font-size: 1.125rem; line-height: 1.6; }
+#widget-oursvp #my-rsvp input[type=radio] { flex: none; width: 20px; height: 20px; accent-color: #3F6238; }
+#widget-oursvp #my-rsvp .rsvp-btn:disabled { opacity: .6; cursor: default; background-color: #1F2937; border-color: #1F2937; color: #FFFFFF; }
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 860px) {
@@ -212,11 +269,14 @@ body { background: var(--linen); color: var(--ink); }
   .nav.is-menu .nav__item { font-size: 1.35rem; min-height: 54px; border-top: 1px solid rgb(63 98 56 / .18); }
   .nav__mark { height: 48px; }
 
-  .hero { grid-template-columns: 1fr; gap: 14px; padding-top: 92px; align-content: center; }
-  .hero__photo { grid-row: 1; width: min(66vw, 40svh); }
-  .hero__copy { padding: 0; text-align: center; }
-  .hero__names { max-width: 420px; margin-inline: auto; }
-  .hero__tree { display: none; }
+  .hero__line { display: none; }
+  .hero__stack { display: block; }
+  .hero__names { width: min(330px, 100%); margin-top: 10px; }
+  .hero { padding: 80px 20px 92px; }
+  .hero__photo { width: min(29svh, 74vw); }
+  .cue { left: auto; right: 14px; bottom: 12px; flex-direction: row; gap: 10px; }
+  .cue img { width: 80px; }
+  .hero__card { padding: 12px 20px 14px; }
 
   .journey { padding-top: 30px; }
   .journey__car { width: 66px; }
@@ -230,14 +290,32 @@ body { background: var(--linen); color: var(--ink); }
   .stop--flip .stop__text { padding: 0 12px 0 0; }
   .stop__text .caps { letter-spacing: .1em; }
 
-  .page { grid-template-columns: 1fr; padding-top: 110px; }
+  .page { grid-template-columns: 1fr; padding-top: 40px; }
+  .sheet--inner { margin-top: 88px; }
   .page__art { position: relative; top: 0; order: -1; max-width: 240px; margin-inline: auto; }
   .page__art--small { max-width: 160px; }
+}
+
+/* Shorter windows: keep the whole opening, and the car, on one screen */
+@media (min-width: 861px) and (max-height: 800px) {
+  .hero { padding: 88px 20px 24px; }
+  .hero__photo { width: 30svh; }
+  .hero__names { width: 88svh; }
+  .cue { bottom: 24px; }
+}
+@media (max-width: 860px) and (max-height: 760px) {
+  .hero { padding: 78px 20px 84px; }
+  .hero__photo { width: 24svh; border-width: 8px; }
+  .hero__names { width: 250px; margin-top: 6px; }
+  .hero__card .text-xl { font-size: 1.125rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bloom { -webkit-mask: none; mask: none; transition: none; }
   .gate__door, .gate__label, .journey__car img { transition: none; }
-  .ball { animation: none; }
+  .ball, .cue__sign svg { animation: none; }
+  .cue, .cue.is-gone { transition: opacity .4s; transform: none; }
+  .cue.is-waiting { transform: none; opacity: 0; }
+  .cue__sign { transition: none; }
   .fleck { animation: none; opacity: .5; }
 }
