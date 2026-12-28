@@ -4,10 +4,14 @@ import Painting, { Wash } from './Painting.jsx'
 const hotels = [
   { name: 'The Stonemasons Inn', location: 'Petworth', url: 'https://www.stonemasonspetworth.co.uk/' },
   { name: 'Badgers', location: 'Petworth', url: 'https://badgerspetworth.co.uk/' },
+  { name: 'The Angel Inn', location: 'Petworth', url: 'https://angelinnpetworth.co.uk/' },
+  { name: 'The Welldiggers Arms', location: 'Petworth', url: 'https://butcombe.com/the-welldiggers-arms-west-sussex/' },
+  { name: 'The Old Railway Station', location: 'Petworth', url: 'https://www.old-station.co.uk/' },
   { name: 'The Kings Head Inn', location: 'Billingshurst', url: 'https://thekingsheadinn.pub/' },
   { name: 'Travelodge', location: 'Billingshurst', url: 'https://www.travelodge.co.uk/hotels/13/billingshurst-five-oaks-hotel' },
-  { name: 'The Swann Inn', location: 'Fittleworth', url: 'http://www.swaninnfittleworth.com/', note: '2 night minimum stay' },
+  { name: 'The Swan Inn', location: 'Fittleworth', url: 'http://www.swaninnfittleworth.com/', note: '2 night minimum stay' },
   { name: 'The Sportsman Inn', location: 'Amberley', url: 'https://thesportsmansussex.co.uk/' },
+  { name: 'The Labouring Man', location: 'Coldwaltham', url: 'https://www.labouringman.com/' },
 ]
 
 export default function Travel() {
@@ -23,6 +27,9 @@ export default function Travel() {
         </p>
         <p className="mt-4">
           Aside from the hotels below, there are also lots of AirBnB / self-catered properties available in the local area.
+        </p>
+        <p className="mt-4 italic">
+          With the exception of babes in arms, we've chosen to make our wedding an adults-only celebration. We hope you understand and can enjoy the day off with us.
         </p>
         <ul className="hotels mt-8">
           {hotels.map((hotel) => (
