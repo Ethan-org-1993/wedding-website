@@ -2,39 +2,35 @@ import React, { useState } from 'react'
 import Navigation from './components/Navigation.jsx'
 import HomePage from './components/HomePage.jsx'
 import Travel from './components/Travel.jsx'
+import Gifts from './components/Gifts.jsx'
+import RSVP from './components/RSVP.jsx'
+import FAQ from './components/FAQ.jsx'
+import Sheet from './components/Sheet.jsx'
+import Invitation, { isOpened } from './components/Invitation.jsx'
+import useRoute from './useRoute.js'
+
+const pages = { home: HomePage, travel: Travel, gifts: Gifts, rsvp: RSVP, faq: FAQ }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState('home')
-
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <HomePage />
-      case 'travel':
-        return (
-          <main className="pt-24">
-            <Section><Travel /></Section>
-          </main>
-        )
-      default:
-        return <HomePage />
-    }
-  }
+  const [opened, setOpened] = useState(isOpened)
+  const [coverGone, setCoverGone] = useState(opened)
 
   return (
-    <div className="text-ink">
-      <Navigation currentPage={currentPage} setCurrentPage={setCurrentPage} />
-      {renderPage()}
-    </div>
+    <>
+      {opened && <Site />}
+      {!coverGone && <Invitation onOpen={() => setOpened(true)} onOpened={() => setCoverGone(true)} />}
+    </>
   )
 }
 
-function Section({ children }) {
+function Site() {
+  const page = useRoute()
+  const Page = pages[page]
+
   return (
-    <section className="max-w-3xl mx-auto px-6 py-16">
-      <div className="bg-linen rounded-2xl shadow-soft p-8">
-        {children}
-      </div>
-    </section>
+    <div className="site font-display">
+      <Navigation page={page} />
+      {page === 'home' ? <Page /> : <Sheet key={page} inner><Page /></Sheet>}
+    </div>
   )
 }

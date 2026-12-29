@@ -1,4 +1,5 @@
 import React from 'react'
+import Painting, { Wash } from './Painting.jsx'
 
 const hotels = [
   { name: 'The Stonemasons Inn', location: 'Petworth', url: 'https://www.stonemasonspetworth.co.uk/' },
@@ -15,47 +16,37 @@ const hotels = [
 
 export default function Travel() {
   return (
-    <div id="travel" className="fade-in space-y-10">
-
+    <main className="page">
+      <Wash n={2} style={{ width: 'max(800px, 78vw)', right: '-22%', top: '0' }} />
       <div>
-        <h2 className="font-subtitle text-3xl font-semibold mb-4">Accommodation</h2>
-        <p className="text-xl text-ink/80 mb-2">
+        <h1 className="script">Travel &amp; Stay</h1>
+
+        <h2 className="script mt-10 mb-3">Accommodation</h2>
+        <p>
           As the wedding is taking place near the Goodwood Estate, we recommend arranging accommodation as soon as you can as the local area can get busy if there are events.
         </p>
-        <p className="text-xl text-ink/80 mb-6">
+        <p className="mt-4">
           Aside from the hotels below, there are also lots of AirBnB / self-catered properties available in the local area.
         </p>
-        <p className="text-xl italic text-ink/80 mb-6">
+        <p className="mt-4 italic">
           With the exception of babes in arms, we've chosen to make our wedding an adults-only celebration. We hope you understand and can enjoy the day off with us.
         </p>
-        <div className="space-y-3">
+        <ul className="hotels mt-8">
           {hotels.map((hotel) => (
-            <div key={hotel.name} className="flex items-baseline gap-2">
-              <a
-                href={hotel.url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-xl font-medium text-ink hover:text-ink/60 underline underline-offset-2 transition-colors"
-              >
-                {hotel.name}
-              </a>
-              <span className="text-xl text-ink/60">{hotel.location}</span>
-              {hotel.note && (
-                <span className="text-base text-ink/50">— {hotel.note}</span>
-              )}
-            </div>
+            <li key={hotel.name}>
+              <a href={hotel.url} target="_blank" rel="noreferrer" className="link">{hotel.name}</a>
+              {hotel.note && <span className="text-base text-ink/75">{hotel.note}</span>}
+              <span>{hotel.location}</span>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
 
-      <div>
-        <h2 className="font-subtitle text-3xl font-semibold mb-4">Travel</h2>
-        <p className="text-xl text-ink/80">
-          Plenty of parking is available at the Church and Architectural Plants.
+        <h2 className="script mt-14 mb-3">Travel</h2>
+        <p>
+          Plenty of parking is available at the Church and Architectural Plants, you are welcome to leave your car at Architectural Plants and collect it on Sunday morning before 11am.
         </p>
-        <p className="mt-4 text-xl text-ink/60">More details coming soon…</p>
       </div>
-
-    </div>
+      <div className="page__art"><Painting name="garden" /></div>
+    </main>
   )
 }

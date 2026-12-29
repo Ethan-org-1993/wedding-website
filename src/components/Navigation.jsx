@@ -1,62 +1,59 @@
-import React from 'react'
+import React, { useState } from 'react'
 
-export default function Navigation({ currentPage, setCurrentPage }) {
-  const menuItems = [
-    { id: 'details', label: 'The Details', scroll: true },
-    { id: 'travel', label: 'Travel & Stay', scroll: false },
-  ]
+const items = [
+  { id: 'details', label: 'The Details' },
+  { id: 'travel', label: 'Travel & Stay' },
+  { id: 'gifts', label: 'Gifts' },
+  { id: 'faq', label: 'FAQ' },
+]
 
-  const handleMenuClick = (item) => {
-    if (item.scroll) {
-      // Scroll to details section on home page
-      setCurrentPage('home')
-      setTimeout(() => {
-        const detailsSection = document.getElementById('details-section')
-        if (detailsSection) {
-          detailsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        }
-      }, 100)
-    } else {
-      setCurrentPage(item.id)
-    }
+export function RSVPLink() {
+  return (
+    <a href="#/rsvp" className="button">
+      <img src="/images/love-letter.png" alt="" width="22" height="22" />
+      RSVP
+    </a>
+  )
+}
+
+export default function Navigation({ page }) {
+  const [menu, setMenu] = useState(false)
+
+  // Choosing the link you are already on doesn't change the address, so scroll by hand
+  const revisit = (id) => {
+    setMenu(false)
+    if (window.location.hash !== `#/${id}`) return
+    if (id === 'details') document.getElementById('details')?.scrollIntoView({ behavior: 'smooth' })
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const links = items.map((item) => (
+    <a
+      key={item.id}
+      href={`#/${item.id}`}
+      onClick={() => revisit(item.id)}
+      aria-current={page === item.id ? 'page' : undefined}
+      className="nav__item"
+    >
+      {item.label}
+    </a>
+  ))
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-blush/20">
-      <div className="relative max-w-6xl mx-auto px-6 py-3 flex items-center gap-4 sm:justify-between">
-        {/* Monogram: in-flow on the left on mobile, absolutely centred on sm+ */}
-        <button
-          onClick={() => setCurrentPage('home')}
-          aria-label="Home"
-          className="order-first shrink-0 sm:order-none sm:absolute sm:left-1/2 sm:-translate-x-1/2"
-        >
-          <img
-            src="/images/pe-monogram.png"
-            alt="P & E"
-            className="h-10 sm:h-12 w-auto object-contain"
-          />
-        </button>
-
-        {/* Menu items */}
-        <div className="flex items-center gap-4 sm:gap-6">
-          {menuItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => handleMenuClick(item)}
-              className={`text-base font-medium transition-colors ${
-                currentPage === item.id || (item.scroll && currentPage === 'home')
-                  ? 'text-ink underline underline-offset-4'
-                  : 'text-ink/70 hover:text-ink'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+    <nav className={`nav ${menu ? 'is-menu' : ''}`} aria-label="Main">
+      <div className="nav__row">
+        <div>
+          <button type="button" className="nav__toggle" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            {menu ? 'Close' : 'Menu'}
+          </button>
+          {!menu && <div className="nav__items">{links}</div>}
         </div>
-
-        {/* Spacer to balance the monogram centering on desktop (top-right kept free for a future RSVP button) */}
-        <div className="hidden sm:block invisible">placeholder</div>
+        <a href="#/" onClick={() => revisit('')} aria-label="Phoebe and Ethan, home">
+          <img src="/images/watercolour/monogram.webp" alt="" className="nav__mark" width="900" height="882" />
+        </a>
+        <RSVPLink />
       </div>
+      {menu && <div className="nav__items">{links}</div>}
     </nav>
   )
 }
